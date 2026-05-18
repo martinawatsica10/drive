@@ -1,20 +1,21 @@
 import { io } from "socket.io-client"
 import { socketio_port } from "../../../../sites/common_site_config.json"
+
 export function initSocket() {
-  let siteName = window.site_name || "drive.localhost"
+  const siteName = window.site_name || "drive.localhost"
+  const hostname = window.location.hostname
 
-  let default_port = window.socketio_port || socketio_port || "9000"
-  let port = window.location.port ? `:${default_port}` : ""
-  let protocol = port ? "http" : "https"
-  let host = window.location.hostname
+  const defaultPort = window.socketio_port || socketio_port || "9000"
+  const portSuffix = window.location.port ? `:${defaultPort}` : ""
+  const protocol = portSuffix ? "http" : "https"
+  const url = `${protocol}://${hostname}${portSuffix}/${siteName}`
 
-  let url = `${protocol}://${host}${port}/${siteName}`
-  let socket = io(url, {
+  const socket = io(url, {
     withCredentials: true,
     reconnectionAttempts: 5,
   })
-  socket.on("connect_error", (data) => {
-    console.log(data)
+  socket.on("connect_error", (err) => {
+    console.warn("[Drive] Socket.IO:", err?.message || err)
   })
   return socket
 }

@@ -1,0 +1,115 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "autoname": "field:rule_name",
+  "creation": "2026-04-19 00:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "rule_name",
+    "priority",
+    "is_active",
+    "condition_field",
+    "condition_operator",
+    "condition_value",
+    "assign_category",
+    "assign_sub_category",
+    "assign_tags"
+  ],
+  "fields": [
+    {
+      "fieldname": "rule_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Rule Name",
+      "reqd": 1
+    },
+    {
+      "default": "100",
+      "fieldname": "priority",
+      "fieldtype": "Int",
+      "in_list_view": 1,
+      "label": "Priority",
+      "reqd": 1
+    },
+    {
+      "default": "1",
+      "fieldname": "is_active",
+      "fieldtype": "Check",
+      "in_list_view": 1,
+      "label": "Is Active"
+    },
+    {
+      "default": "mime_type",
+      "fieldname": "condition_field",
+      "fieldtype": "Select",
+      "label": "Condition Field",
+      "options": "mime_type\nextension\nkeyword\nsize",
+      "reqd": 1
+    },
+    {
+      "default": "equals",
+      "fieldname": "condition_operator",
+      "fieldtype": "Select",
+      "label": "Condition Operator",
+      "options": "equals\ncontains\nstarts_with\nends_with\nregex\ngt\nlt",
+      "reqd": 1
+    },
+    {
+      "fieldname": "condition_value",
+      "fieldtype": "Data",
+      "label": "Condition Value"
+    },
+    {
+      "fieldname": "assign_category",
+      "fieldtype": "Data",
+      "label": "Assign Category"
+    },
+    {
+      "fieldname": "assign_sub_category",
+      "fieldtype": "Data",
+      "label": "Assign Sub Category"
+    },
+    {
+      "fieldname": "assign_tags",
+      "fieldtype": "Small Text",
+      "label": "Assign Tags (comma-separated)"
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "links": [],
+  "modified": "2026-04-19 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Drive",
+  "name": "Drive Classification Rule",
+  "naming_rule": "By fieldname",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Drive Admin",
+      "select": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "priority",
+  "sort_order": "ASC",
+  "states": [],
+  "title_field": "rule_name",
+  "track_changes": 1
+}

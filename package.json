@@ -1,6 +1,11 @@
 {
   "private": true,
   "type": "module",
+  "author": "martinawatsica10 <martinawatsica@outlook.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/martinawatsica10/drive.git"
+  },
   "scripts": {
     "check-pnpm": "chmod +x ./scripts/install-pnpm.sh && ./scripts/install-pnpm.sh",
     "frontend:pnpm_install": "npm run check-pnpm && cd frontend && pnpm install",

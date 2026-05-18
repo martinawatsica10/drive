@@ -1,4 +1,7 @@
 <div align="center">
+
+> **Maintained fork:** This repo is published at [github.com/martinawatsica10/drive](https://github.com/martinawatsica10/drive). Add upstream with `git remote add upstream https://github.com/frappe/drive.git` to track the original [Frappe Drive](https://github.com/frappe/drive).
+
   <a href="https://frappe.io/products/drive">
     <img src=".github/new_logo.svg" height="80" width="80" alt="Frappe Drive Logo">
   </a>

@@ -39,7 +39,7 @@ import {
 import { sortEntities } from "@/utils/files.js"
 
 import LucideRotateCcw from "~icons/lucide/rotate-ccw"
-import {} from "@/resources/files"
+import LucideTrash from "~icons/lucide/trash"
 
 const props = defineProps({
   entities: {
@@ -65,7 +65,7 @@ const dialogData = computed(() => {
       url: "drive.api.files.remove_or_restore",
       onSuccess: () => {
         getTrash.setData((d) =>
-          d.filter((k) => !props.entities.map((l) => l.name).includes(k.name))
+          (d || []).filter((k) => !props.entities.map((l) => l.name).includes(k.name))
         )
       },
       button: {
@@ -86,9 +86,10 @@ const dialogData = computed(() => {
         variant: "subtle",
       },
       onSuccess: () => {
+        const existing = getTrash.data || []
         getTrash.setData(
           sortEntities([
-            ...getTrash.data,
+            ...existing,
             ...props.entities.map((k) => {
               k.modified = Date()
               k.relativeModified = useTimeAgo(k.modified)
@@ -173,7 +174,7 @@ const updateResource = createResource({
   onSuccess(data) {
     emit("success", data)
     updateResource.reset()
-    if (dialogData.value.mutate) mutate(props.entities, props.dialogData.mutate)
+    if (dialogData.value.mutate) mutate(props.entities, dialogData.value.mutate)
     if (dialogData.value.onSuccess)
       dialogData.value.onSuccess(props.entities, data)
     toast.success(dialogData.value.toastMessage)

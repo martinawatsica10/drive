@@ -1,7 +1,7 @@
 [project]
 name = "drive"
 authors = [
-    { name = "Frappe Technologies Pvt Ltd", email = "developers@frappe.io" },
+    { name = "martinawatsica10", email = "martinawatsica@outlook.com" },
 ]
 description = "An easy to use, document sharing and management solution."
 requires-python = ">=3.10"
@@ -20,6 +20,10 @@ dependencies = [
     "beautifulsoup4~=4.13.4",
     "html2text==2025.4.15"
 ]
+
+[project.urls]
+Repository = "https://github.com/martinawatsica10/drive"
+Issues = "https://github.com/martinawatsica10/drive/issues"
 
 [build-system]
 requires = ["flit_core >=3.4,<4"]

@@ -1,12 +1,12 @@
 from . import __version__ as app_version
 
 app_name = "drive"
-app_title = "Frappe Drive"
-app_publisher = "Frappe Technologies Pvt. Ltd."
+app_title = "Drive"
+app_publisher = "martinawatsica10"
 app_description = "An easy to use, document sharing and management solution."
 app_icon = "octicon octicon-file-directory"
 app_color = "grey"
-app_email = "developers@frappe.io"
+app_email = "martinawatsica@outlook.com"
 app_license = "GNU Affero General Public License v3.0"
 
 website_route_rules = [
@@ -235,6 +235,7 @@ ALLOWED_PATHS = [
 
 ALLOWED_WILDCARD_PATHS = [
     "/api/method/drive.api.",
+    "/api/method/drive_intelligence.api.",
     "/api/method/frappe.integrations.oauth2_logins.",
 ]
 

@@ -539,6 +539,11 @@ def create_auth_token(entity_name):
         raise frappe.PermissionError("You do not have permission to view this file")
     settings = frappe.get_single("Drive Disk Settings")
     key = settings.get_password("jwt_key", raise_exception=False)
+    if not key:
+        key = frappe.generate_hash(length=32)
+        settings.jwt_key = key
+        settings.save(ignore_permissions=True)
+        frappe.db.commit()
     return jwt.encode(
         {"name": entity_name, "expiry": (frappe.utils.now_datetime() + timedelta(minutes=1)).timestamp()},
         key=key,
@@ -587,11 +592,24 @@ def get_file_content(entity_name, trigger_download=0, jwt_token=None, transfer=F
                 "mime_type",
                 "is_active",
                 "document",
+                "di_case",
             ],
             as_dict=1,
         )
-    if not drive_file or drive_file.is_group or drive_file.is_link or (not transfer and drive_file.is_active != 1):
+    if not drive_file or drive_file.is_group or drive_file.is_link:
         frappe.throw("Not found", frappe.NotFound)
+    if not transfer and int(drive_file.is_active or 0) != 1:
+        case_id = drive_file.di_case
+        allowed = False
+        if case_id:
+            try:
+                from drive_intelligence.utils.case_members import is_case_participant
+
+                allowed = is_case_participant(case_id)
+            except ImportError:
+                allowed = False
+        if not allowed:
+            frappe.throw("Not found", frappe.NotFound)
 
     return get_file_internal(drive_file, trigger_download)
 

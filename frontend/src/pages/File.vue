@@ -2,7 +2,7 @@
   <div class="flex w-full h-full">
     <div class="w-full h-full flex flex-col">
       <Navbar
-        v-if="!file?.error"
+        v-if="!file?.error && !embedChromeless"
         :root-resource="file"
       />
       <ErrorPage
@@ -13,9 +13,11 @@
         v-else
         id="renderContainer"
         :draggable="false"
-        class="w-full px-10 py-5 flex-grow w-full flex justify-center align-center items-center relative"
+        class="w-full flex-grow w-full flex justify-center align-center items-center relative"
+        :class="embedChromeless ? 'px-2 py-2' : 'px-10 py-5'"
       >
         <Button
+          v-if="!embedChromeless"
           class="text-ink-gray-8 absolute top-4 left-4"
           :variant="'ghost'"
           icon="arrow-left"
@@ -31,6 +33,7 @@
         />
       </div>
       <div
+        v-if="!embedChromeless"
         class="hidden sm:flex absolute bottom-4 left-1/2 transform -translate-x-1/2 w-fit items-center justify-center p-1 gap-1 rounded shadow-xl l bg-surface-white"
       >
         <Button
@@ -59,7 +62,8 @@
 <script setup>
 import { useStore } from "vuex"
 import Navbar from "@/components/Navbar.vue"
-import { ref, computed, onMounted, defineProps } from "vue"
+import { ref, computed, onMounted, defineProps, inject } from "vue"
+import { useRoute } from "vue-router"
 import { Button, LoadingIndicator } from "frappe-ui"
 import FileRender from "@/components/FileRender.vue"
 import { createResource } from "frappe-ui"
@@ -75,7 +79,12 @@ import {
 import ErrorPage from "@/components/ErrorPage.vue"
 
 const router = useRouter()
+const route = useRoute()
 const store = useStore()
+const inIframe = inject("inIframe", false)
+const embedChromeless = computed(
+  () => inIframe || route.query.di_embed === "1"
+)
 const props = defineProps({
   entityName: String,
   slug: String,
@@ -99,11 +108,13 @@ const nextEntity = computed(() => filteredEntities.value[index.value + 1])
 
 function fetchFile(currentEntity) {
   file.fetch({ entity_name: currentEntity })
-  router.push({
-    params: {
-      entityName: currentEntity,
-    },
-  })
+  if (!embedChromeless.value) {
+    router.push({
+      params: {
+        entityName: currentEntity,
+      },
+    })
+  }
 }
 
 onKeyStroke("ArrowLeft", (e) => {
@@ -147,7 +158,11 @@ function closePreview() {
 }
 
 onMounted(() => {
-  fetchFile(props.entityName)
+  if (embedChromeless.value) {
+    file.fetch({ entity_name: props.entityName })
+  } else {
+    fetchFile(props.entityName)
+  }
 })
 </script>
 

@@ -72,6 +72,7 @@ import LucideInbox from "~icons/lucide/inbox"
 import LucideSearch from "~icons/lucide/search"
 import LucideFileText from "~icons/lucide/file-text"
 import LucideGalleryVerticalEnd from "~icons/lucide/gallery-vertical-end"
+import LucideBriefcase from "~icons/lucide/briefcase"
 
 import SettingsDialog from "@/components/Settings/SettingsDialog.vue"
 import ShortcutsDialog from "@/components/ShortcutsDialog.vue"
@@ -147,12 +148,17 @@ const settingsItems = computed(() => [
       {
         icon: LucideBook,
         label: __("Documentation"),
-        onClick: () => window.open("https://docs.frappe.io/drive", "_blank"),
+        onClick: () =>
+          window.open("https://github.com/martinawatsica10/drive#readme", "_blank"),
       },
       {
         icon: LucideBadgeHelp,
         label: __("Support"),
-        onClick: () => window.open("https://t.me/frappedrive", "_blank"),
+        onClick: () =>
+          window.open(
+            "https://github.com/martinawatsica10/drive/issues",
+            "_blank"
+          ),
       },
       {
         icon: LucideMoon,
@@ -214,6 +220,16 @@ const sidebarItems = computed(() => {
           to: "/inbox",
           isActive: first.name === "Inbox",
           accessKey: "i",
+        },
+        {
+          label: __("Cases"),
+          icon: LucideBriefcase,
+          to: "/cases",
+          isActive:
+            first.name === "Cases" ||
+            (typeof first.route === "string" &&
+              /^\/cases(\/|$)/.test(first.route)),
+          accessKey: "c",
         },
       ],
     },

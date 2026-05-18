@@ -9,8 +9,14 @@ DriveFile = frappe.qb.DocType("Drive File")
 
 
 @frappe.whitelist()
+@default_team
 def storage_breakdown(team, owned_only):
-    limit = frappe.get_value("Drive Team", team, "quota" if owned_only else "storage") * MEGA_BYTE
+    if not team:
+        return {"limit": 0, "total": [], "entities": []}
+    quota_or_storage = frappe.get_value("Drive Team", team, "quota" if owned_only else "storage")
+    if quota_or_storage is None:
+        return {"limit": 0, "total": [], "entities": []}
+    limit = quota_or_storage * MEGA_BYTE
     filters = {
         "team": team,
         "is_group": False,
@@ -50,6 +56,8 @@ def storage_breakdown(team, owned_only):
 def storage_bar_data(team, entity_name=None):
     if not team:
         team = frappe.get_value("Drive File", entity_name, "team")
+    if not team:
+        return {"total_size": 0, "limit": 0}
     query = (
         frappe.qb.from_(DriveFile)
         .where(
@@ -61,5 +69,6 @@ def storage_bar_data(team, entity_name=None):
         .select(fn.Coalesce(fn.Sum(DriveFile.file_size), 0).as_("total_size"))
     )
     result = query.run(as_dict=True)[0]
-    result["limit"] = frappe.get_value("Drive Team", team, "quota") * MEGA_BYTE
+    quota = frappe.get_value("Drive Team", team, "quota")
+    result["limit"] = (quota or 0) * MEGA_BYTE
     return result

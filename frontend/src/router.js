@@ -108,6 +108,115 @@ const routes = [
     beforeEnter: [setRootBreadCrumb],
   },
   {
+    path: "/cases",
+    name: "Cases",
+    component: () => import("@drive-intelligence/pages/CaseListPage.vue"),
+    beforeEnter: [setRootBreadCrumb],
+  },
+  {
+    path: "/cases/:caseId",
+    component: () => import("@drive-intelligence/layouts/CaseLayout.vue"),
+    beforeEnter: [setRootBreadCrumb],
+    props: true,
+    meta: { caseWorkspace: true },
+    children: [
+      {
+        path: "",
+        name: "CaseDetail",
+        redirect: (to) => {
+          const tab = typeof to.query.tab === "string" ? to.query.tab : ""
+          const legacy = {
+            files: "CaseOverview",
+            search: "CaseSearch",
+            custodians: "CaseCustodians",
+            identities: "CaseIdentities",
+            visualizations: "CaseVisualizations",
+            review: "CaseReview",
+            chat: "CaseChat",
+            assist: "CaseAssist",
+            production: "CaseProduction",
+            audit: "CaseAudit",
+          }
+          return {
+            name: legacy[tab] || "CaseOverview",
+            params: to.params,
+            query: {},
+          }
+        },
+      },
+      {
+        path: "overview",
+        name: "CaseOverview",
+        component: () =>
+          import("@drive-intelligence/pages/case/CaseOverviewPage.vue"),
+        props: true,
+      },
+      {
+        path: "search",
+        name: "CaseSearch",
+        component: () =>
+          import("@drive-intelligence/pages/case/CaseSearchPage.vue"),
+        props: true,
+      },
+      {
+        path: "custodians",
+        name: "CaseCustodians",
+        component: () =>
+          import("@drive-intelligence/pages/case/CaseCustodiansPage.vue"),
+        props: true,
+      },
+      {
+        path: "identities",
+        name: "CaseIdentities",
+        component: () =>
+          import("@drive-intelligence/pages/case/CaseIdentitiesPage.vue"),
+        props: true,
+      },
+      {
+        path: "visualizations",
+        name: "CaseVisualizations",
+        component: () =>
+          import("@drive-intelligence/pages/case/CaseVisualizationsPage.vue"),
+        props: true,
+      },
+      {
+        path: "review",
+        name: "CaseReview",
+        component: () =>
+          import("@drive-intelligence/pages/case/CaseReviewPage.vue"),
+        props: true,
+      },
+      {
+        path: "chat",
+        name: "CaseChat",
+        component: () =>
+          import("@drive-intelligence/pages/case/CaseChatPage.vue"),
+        props: true,
+      },
+      {
+        path: "assist",
+        name: "CaseAssist",
+        component: () =>
+          import("@drive-intelligence/pages/case/CaseAssistPage.vue"),
+        props: true,
+      },
+      {
+        path: "production",
+        name: "CaseProduction",
+        component: () =>
+          import("@drive-intelligence/pages/case/CaseProductionPage.vue"),
+        props: true,
+      },
+      {
+        path: "audit",
+        name: "CaseAudit",
+        component: () =>
+          import("@drive-intelligence/pages/case/CaseAuditPage.vue"),
+        props: true,
+      },
+    ],
+  },
+  {
     path: "/transfer",
     name: "Transfer",
     component: () => import("@/pages/QuickShare.vue"),

@@ -14,8 +14,8 @@
   </div>
   <div class="flex flex-col items-stretch justify-start overflow-y-auto">
     <div
-      v-for="(tag, i) in $resources.getTagsWithOwner.data"
-      :key="tag.name"
+      v-for="(tag, i) in ($resources.getTagsWithOwner.data || []).filter(Boolean)"
+      :key="tag.name || i"
     >
       <div
         class="flex items-center justify-between text-sm py-1.5 gap-x-1.5 w-full"
@@ -27,7 +27,7 @@
             :fill="tag.color"
             :stroke="tag.color"
           />
-          <span class="text-sm text-ink-gray-8">{{ tag.title }}</span>
+          <span class="text-sm text-ink-gray-8">{{ tag.title || tag.name || "—" }}</span>
         </div>
         <Dropdown
           class="ml-auto"
@@ -37,6 +37,7 @@
               label: 'Edit',
               icon: 'edit-2',
               onClick: () => {
+                selectedTag = tag
                 showEditDialog = true
               },
             },
@@ -45,7 +46,7 @@
               theme: 'red',
               icon: 'trash-2',
               onClick: () => {
-                activeTag = tag
+                selectedTag = tag
                 showDeleteDialog = true
               },
             },
@@ -73,29 +74,15 @@
     @success="$resources.getTagsWithOwner.fetch()"
   />
   <EditTagDialog
-    v-if="showEditDialog"
+    v-if="showEditDialog && selectedTag"
     v-model="showEditDialog"
     :tag="selectedTag"
     @success="$resources.getTagsWithOwner.fetch()"
   />
   <Dialog
-    v-if="showDeleteDialog"
+    v-if="showDeleteDialog && selectedTag"
     v-model="showDeleteDialog"
-    :options="{
-      title: 'Delete Tag',
-      message: `Are you sure you want to delete the tag ${selectedTag.title}? This action cannot be undone`,
-      size: 'sm',
-      actions: [
-        {
-          label: 'Confirm',
-          variant: 'subtle',
-          theme: 'red',
-          onClick: () => {
-            $resources.deleteTag.submit(), (showDeleteDialog = false)
-          },
-        },
-      ],
-    }"
+    :options="deleteDialogOptions"
   />
 </template>
 <script>
@@ -121,17 +108,35 @@ export default {
     }
   },
   computed: {
-    deleteMessage() {
-      return `Are you sure you want to delete the tag "blog"? This action cannot be undone. All files with this tag will also lose it.`
+    deleteDialogOptions() {
+      const tag = this.selectedTag
+      if (!tag) {
+        return { title: "Delete Tag", message: "", size: "sm", actions: [] }
+      }
+      const name = tag.title || tag.name || ""
+      return {
+        title: "Delete Tag",
+        message: `Are you sure you want to delete the tag "${name}"? This action cannot be undone.`,
+        size: "sm",
+        actions: [
+          {
+            label: "Confirm",
+            variant: "subtle",
+            theme: "red",
+            onClick: () => {
+              if (!this.selectedTag?.name) return
+              this.$resources.deleteTag.submit({ tag: this.selectedTag.name })
+              this.showDeleteDialog = false
+            },
+          },
+        ],
+      }
     },
   },
   resources: {
     deleteTag() {
       return {
         url: "drive.api.tags.delete_tag",
-        params: {
-          tag: this.selectedTag?.name,
-        },
         onSuccess() {
           this.$resources.getTagsWithOwner.fetch()
         },

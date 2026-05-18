@@ -1,0 +1,114 @@
+{
+  "actions": [],
+  "creation": "2026-04-19 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "enable_auto_extraction",
+    "extraction_batch_size",
+    "max_text_length",
+    "enable_duplicate_detection",
+    "ocr_enabled",
+    "default_language",
+    "section_email_limits",
+    "mbox_max_messages",
+    "pst_max_file_bytes",
+    "pst_readpst_timeout_sec",
+    "pst_max_messages"
+  ],
+  "fields": [
+    {
+      "default": "1",
+      "fieldname": "enable_auto_extraction",
+      "fieldtype": "Check",
+      "label": "Enable Auto Extraction"
+    },
+    {
+      "default": "20",
+      "fieldname": "extraction_batch_size",
+      "fieldtype": "Int",
+      "label": "Extraction Batch Size"
+    },
+    {
+      "default": "50000",
+      "fieldname": "max_text_length",
+      "fieldtype": "Int",
+      "label": "Max Extracted Text Length"
+    },
+    {
+      "default": "1",
+      "fieldname": "enable_duplicate_detection",
+      "fieldtype": "Check",
+      "label": "Enable Duplicate Detection"
+    },
+    {
+      "default": "0",
+      "fieldname": "ocr_enabled",
+      "fieldtype": "Check",
+      "label": "OCR Enabled (scanned PDFs / images)"
+    },
+    {
+      "default": "en",
+      "fieldname": "default_language",
+      "fieldtype": "Data",
+      "label": "Default Language (fallback)"
+    },
+    {
+      "collapsible": 1,
+      "fieldname": "section_email_limits",
+      "fieldtype": "Section Break",
+      "label": "Email & PST extraction limits"
+    },
+    {
+      "default": "5000",
+      "description": "Stop after this many messages in a Unix mbox file.",
+      "fieldname": "mbox_max_messages",
+      "fieldtype": "Int",
+      "label": "Mbox max messages"
+    },
+    {
+      "default": "500000000",
+      "description": "Refuse PST/OST files larger than this (bytes).",
+      "fieldname": "pst_max_file_bytes",
+      "fieldtype": "Int",
+      "label": "PST max file size (bytes)"
+    },
+    {
+      "default": "3600",
+      "description": "Seconds allowed for readpst subprocess.",
+      "fieldname": "pst_readpst_timeout_sec",
+      "fieldtype": "Int",
+      "label": "PST readpst timeout (sec)"
+    },
+    {
+      "default": "5000",
+      "description": "Max email bodies to concatenate from a PST export.",
+      "fieldname": "pst_max_messages",
+      "fieldtype": "Int",
+      "label": "PST max messages"
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "issingle": 1,
+  "links": [],
+  "modified": "2026-04-19 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Drive",
+  "name": "Drive Analytics Settings",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "print": 1,
+      "read": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": []
+}

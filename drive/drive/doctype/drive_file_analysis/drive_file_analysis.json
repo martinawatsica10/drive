@@ -1,0 +1,174 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "autoname": "field:drive_file",
+  "creation": "2026-04-19 00:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "drive_file",
+    "extraction_status",
+    "mime_type",
+    "file_category",
+    "sub_category",
+    "language",
+    "word_count",
+    "page_count",
+    "content_hash",
+    "is_duplicate",
+    "duplicate_of",
+    "extracted_text",
+    "keywords",
+    "quality_score",
+    "extraction_error",
+    "processing_time",
+    "extracted_on"
+  ],
+  "fields": [
+    {
+      "fieldname": "drive_file",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Drive File",
+      "options": "Drive File",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "extraction_status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Extraction Status",
+      "options": "pending\nprocessing\ndone\nfailed\nskipped",
+      "default": "pending"
+    },
+    {
+      "fieldname": "mime_type",
+      "fieldtype": "Data",
+      "label": "MIME Type",
+      "read_only": 1
+    },
+    {
+      "fieldname": "file_category",
+      "fieldtype": "Select",
+      "label": "File Category",
+      "options": "Document\nImage\nVideo\nAudio\nSpreadsheet\nPresentation\nText\nData\nArchive\nEmail\nOther",
+      "read_only": 1
+    },
+    {
+      "fieldname": "sub_category",
+      "fieldtype": "Data",
+      "label": "Sub Category",
+      "read_only": 1
+    },
+    {
+      "fieldname": "language",
+      "fieldtype": "Data",
+      "label": "Language",
+      "read_only": 1
+    },
+    {
+      "fieldname": "word_count",
+      "fieldtype": "Int",
+      "label": "Word Count",
+      "read_only": 1
+    },
+    {
+      "fieldname": "page_count",
+      "fieldtype": "Int",
+      "label": "Page Count",
+      "read_only": 1
+    },
+    {
+      "fieldname": "content_hash",
+      "fieldtype": "Data",
+      "label": "Content Hash (SHA-256)",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "is_duplicate",
+      "fieldtype": "Check",
+      "label": "Is Duplicate",
+      "read_only": 1
+    },
+    {
+      "fieldname": "duplicate_of",
+      "fieldtype": "Link",
+      "label": "Duplicate Of",
+      "options": "Drive File",
+      "read_only": 1
+    },
+    {
+      "fieldname": "extracted_text",
+      "fieldtype": "Long Text",
+      "label": "Extracted Text",
+      "read_only": 1
+    },
+    {
+      "fieldname": "keywords",
+      "fieldtype": "Small Text",
+      "label": "Keywords",
+      "read_only": 1
+    },
+    {
+      "fieldname": "quality_score",
+      "fieldtype": "Float",
+      "label": "Quality Score",
+      "read_only": 1
+    },
+    {
+      "fieldname": "extraction_error",
+      "fieldtype": "Text",
+      "label": "Extraction Error"
+    },
+    {
+      "fieldname": "processing_time",
+      "fieldtype": "Float",
+      "label": "Processing Time (s)",
+      "read_only": 1
+    },
+    {
+      "fieldname": "extracted_on",
+      "fieldtype": "Datetime",
+      "label": "Extracted On",
+      "read_only": 1
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "links": [],
+  "modified": "2026-04-19 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Drive",
+  "name": "Drive File Analysis",
+  "naming_rule": "By fieldname",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "All",
+      "select": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "title_field": "drive_file",
+  "track_changes": 1
+}

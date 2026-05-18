@@ -11,7 +11,8 @@ export const COMMON_OPTIONS = {
   method: "GET",
   debounce: 500,
   transform(data) {
-    return prettyData(data.filter((k) => !k.title.startsWith(".")))
+    const list = Array.isArray(data) ? data : []
+    return prettyData(list.filter((k) => !k.title?.startsWith(".")))
   },
 }
 
@@ -77,6 +78,9 @@ export const getSlides = createResource({
   url: "slides.slides.doctype.presentation.presentation.get_all_presentations",
   cache: "slides-folder-contents",
   transform(data) {
+    if (!Array.isArray(data)) {
+      return []
+    }
     data = data.map((k) => ({
       ...k,
       mime_type: "frappe/slides",

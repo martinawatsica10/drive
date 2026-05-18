@@ -59,13 +59,31 @@ import LucideInbox from "~icons/lucide/inbox"
 
 const store = useStore()
 const onlyUnread = ref(true)
+
+const DRIVE_ENTITY_ROUTE_NAMES = new Set(["File", "Folder", "Document"])
+
+function getNotificationRowRoute(row) {
+  const entityName = row.notif_doctype_name
+  const et = row.entity_type
+  if (et && DRIVE_ENTITY_ROUTE_NAMES.has(et) && entityName) {
+    return { name: et, params: { entityName } }
+  }
+  if (et === "Intelligence Case" && entityName) {
+    return { name: "CaseOverview", params: { caseId: entityName } }
+  }
+  if (et === "Intelligence Review Batch") {
+    return { name: "Cases" }
+  }
+  if (row.type === "Team" && !et) {
+    return { name: "Teams" }
+  }
+  return { name: "Inbox" }
+}
+
 const options = {
-  getRowRoute: (row) => ({
-    name: row.entity_type,
-    params: { entityName: row.notif_doctype_name },
-  }),
+  getRowRoute: (row) => getNotificationRowRoute(row),
   onRowClick: (row) => {
-    if (row.type === "Team") emitter.emit("showSettings", 1)
+    if (row.type === "Team" && !row.entity_type) emitter.emit("showSettings", 1)
     if (onlyUnread.value) {
       markAsRead.submit({ name: row.name })
       store.state.notifCount = store.state.notifCount - 1

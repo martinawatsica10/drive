@@ -134,17 +134,34 @@ def get_teams(user=None, details=None, exclude_personal=True):
     return teams
 
 
-@frappe.whitelist(allow_guest=True)
-def get_entity_with_permissions(entity_name):
-    """
-    Return file data with permissions
-    """
+def _load_entity_row_for_permissions(entity_name: str):
     entity = frappe.db.get_value(
         "Drive File",
         {"is_active": 1, "name": entity_name},
         ENTITY_FIELDS,
         as_dict=1,
     )
+    if entity:
+        return entity
+    case_id = frappe.db.get_value("Drive File", entity_name, "di_case")
+    if not case_id:
+        return None
+    try:
+        from drive_intelligence.utils.case_members import is_case_participant
+
+        if not is_case_participant(case_id):
+            return None
+    except ImportError:
+        return None
+    return frappe.db.get_value("Drive File", entity_name, ENTITY_FIELDS, as_dict=1)
+
+
+@frappe.whitelist(allow_guest=True)
+def get_entity_with_permissions(entity_name):
+    """
+    Return file data with permissions
+    """
+    entity = _load_entity_row_for_permissions(entity_name)
     if not entity:
         frappe.throw("We couldn't find what you're looking for.", {"error": frappe.NotFound})
 

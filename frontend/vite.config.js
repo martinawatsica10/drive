@@ -25,6 +25,19 @@ export default defineConfig(async ({ mode }) => {
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "src"),
+        "@drive-intelligence": path.resolve(
+          __dirname,
+          "../../drive_intelligence/frontend/src"
+        ),
+        leaflet: path.resolve(__dirname, "node_modules/leaflet"),
+        "leaflet.markercluster": path.resolve(
+          __dirname,
+          "node_modules/leaflet.markercluster"
+        ),
+        d3: path.resolve(__dirname, "node_modules/d3"),
+        vue: path.resolve(__dirname, "node_modules/vue"),
+        "vue-router": path.resolve(__dirname, "node_modules/vue-router"),
+        "frappe-ui": path.resolve(__dirname, "node_modules/frappe-ui"),
         "tailwind.config.js": path.resolve(__dirname, "tailwind.config.js"),
       },
       dedupe: ["yjs"],
